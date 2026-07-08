@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Logowanie - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 50px auto;">
+    <h2>Logowanie</h2>
+
+    <form method="post" id="login-form">
+        {% csrf_token %}
+
+        <div id="js-global-error" class="message error" style="display: none; margin-bottom: 15px;"></div>
+
+        {% if form.non_field_errors %}
+            <div class="message error legacy-error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div style="margin-bottom: 15px;">
+            <label for="{{ form.username.id_for_label }}">Login:</label>
+            {{ form.username }}
+            <div class="js-field-error" id="error-username" style="color: #d9534f; font-size: 0.9em; margin-top: 5px; font-weight: bold;"></div>
+            {% if form.username.errors %}
+                <div class="message error legacy-error" style="margin-top: 5px;">{{ form.username.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label for="{{ form.password.id_for_label }}">Hasło:</label>
+            {{ form.password }}
+            <div class="js-field-error" id="error-password" style="color: #d9534f; font-size: 0.9em; margin-top: 5px; font-weight: bold;"></div>
+            {% if form.password.errors %}
+                <div class="message error legacy-error" style="margin-top: 5px;">{{ form.password.errors }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="button style1">Zaloguj się</button>
+        <a href="{% url 'rejestracja' %}" class="button style2">Nie masz konta? Zarejestruj się</a>
+    </form>
+</div>
+
+<script>
+document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const form = this;
+    const formData = new FormData(form);
+    const globalErrorDiv = document.getElementById('js-global-error');
+
+    globalErrorDiv.style.display = 'none';
+    globalErrorDiv.innerText = '';
+    document.querySelectorAll('.js-field-error').forEach(el => el.innerText = '');
+    document.querySelectorAll('.legacy-error').forEach(el => el.remove());
+
+    fetch(form.action || window.location.href, {
+        method: 'POST',
+        body: formData,
+        headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+        }
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Błąd sieci lub serwera');
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.success) {
+            window.location.href = data.redirect_url;
+        } else {
+            if (data.errors && data.errors.__all__) {
+                globalErrorDiv.innerText = data.errors.__all__.join(' ');
+                globalErrorDiv.style.display = 'block';
+            }
+
+            if (data.errors) {
+                for (const [fieldName, errorMessages] of Object.entries(data.errors)) {
+                    if (fieldName !== '__all__') {
+                        const errorContainer = document.getElementById(`error-${fieldName}`);
+                        if (errorContainer) {
+                            errorContainer.innerText = errorMessages.join(' ');
+                        }
+                    }
+                }
+            }
+        }
+    })
+    .catch(error => {
+        console.error('Wystąpił błąd podczas logowania przez AJAX:', error);
+        globalErrorDiv.innerText = 'Wystąpił problem z połączeniem serwera. Spróbuj ponownie później.';
+        globalErrorDiv.style.display = 'block';
+    });
+});
+</script>
+{% endblock %}

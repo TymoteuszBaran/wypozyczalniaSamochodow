@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Zamówienie #{{ zamowienie.id_zamowienie }} - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <h2>Zamówienie #{{ zamowienie.id_zamowienie }}</h2>
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+        <h3>Informacje o zamówieniu</h3>
+        <p><strong>Klient:</strong> {{ zamowienie.klient.imie }} {{ zamowienie.klient.nazwisko }} ({{ zamowienie.klient.email }}, tel: {{ zamowienie.klient.telefon }})</p>
+        <p><strong>Pojazd:</strong> {{ zamowienie.pojazd }}</p>
+        <p><strong>Obecny status:</strong> {{ zamowienie.get_status_display }}</p>
+        <p><strong>Planowana data zwrotu:</strong> {{ zamowienie.planowana_data_zwrotu|date:"Y-m-d H:i" }}</p>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label>Status zamówienia:</label>
+            {{ form.status }}
+            {% if form.status.errors %}
+                <div class="message error">{{ form.status.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Data wypożyczenia:</label>
+            {{ form.data_wypozyczenia }}
+            {% if form.data_wypozyczenia.errors %}
+                <div class="message error">{{ form.data_wypozyczenia.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Rzeczywista data zwrotu:</label>
+            {{ form.rzeczywista_data_zwrotu }}
+            {% if form.rzeczywista_data_zwrotu.errors %}
+                <div class="message error">{{ form.rzeczywista_data_zwrotu.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Całkowity koszt (PLN):</label>
+            {{ form.calkowity_koszt }}
+            {% if form.calkowity_koszt.errors %}
+                <div class="message error">{{ form.calkowity_koszt.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="button style1">Zapisz zmiany</button>
+        <a href="{% url 'pracownik_dashboard' %}" class="button style2">Anuluj</a>
+    </form>
+</div>
+{% endblock %}

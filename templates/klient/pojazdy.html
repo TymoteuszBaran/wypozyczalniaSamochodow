@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Dostępne pojazdy - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Dostępne pojazdy do wypożyczenia</h1>
+</div>
+
+<div class="grid">
+    {% for pojazd in page_obj %}
+        <div class="card">
+            <h3>{{ pojazd.marka }} {{ pojazd.model }}</h3>
+            <p><strong>Rocznik:</strong> {{ pojazd.rocznik }}</p>
+            <p><strong>Nr rejestracyjny:</strong> {{ pojazd.nr_rejestracyjny }}</p>
+            <p><strong>Cena za dzień:</strong> {{ pojazd.cena_za_dzien }} PLN</p>
+            <p><strong>Status:</strong> <span style="color: green;">{{ pojazd.get_status_display }}</span></p>
+            
+            <a href="{% url 'klient_nowe_zamowienie' pojazd.id_pojazd %}" class="button style1">Wypożycz ten pojazd</a>
+        </div>
+    {% empty %}
+        <div class="card">
+            <p>Brak dostępnych pojazdów w tym momencie.</p>
+        </div>
+    {% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<div class="card" style="text-align: center; margin-top: 20px;">
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page=1" class="button style2" style="padding: 5px 10px;">&laquo; Pierwsza</a>
+            <a href="?page={{ page_obj.previous_page_number }}" class="button style2" style="padding: 5px 10px;">Poprzednia</a>
+        {% endif %}
+
+        <span style="margin: 0 15px; font-weight: bold;">
+            Strona {{ page_obj.number }} z {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="button style2" style="padding: 5px 10px;">Następna</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}" class="button style2" style="padding: 5px 10px;">Ostatnia &raquo;</a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

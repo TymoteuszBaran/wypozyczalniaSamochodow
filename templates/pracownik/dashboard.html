@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel Pracownika - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Panel Pracownika</h1>
+    <p>Witaj, {{ user.imie }} {{ user.nazwisko }}!</p>
+    <a href="{% url 'pracownik_pojazdy' %}" class="button style1">Zarządzaj pojazdami</a>
+</div>
+
+<div class="card">
+    <h2>Oczekujące zamówienia ({{ oczekujace.count }})</h2>
+    
+    {% if oczekujace %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nr</th>
+                    <th>Klient</th>
+                    <th>Pojazd</th>
+                    <th>Planowany zwrot</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for zamowienie in oczekujace %}
+                <tr>
+                    <td>#{{ zamowienie.id_zamowienie }}</td>
+                    <td>{{ zamowienie.klient.imie }} {{ zamowienie.klient.nazwisko }}</td>
+                    <td>{{ zamowienie.pojazd }}</td>
+                    <td>{{ zamowienie.planowana_data_zwrotu|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <a href="{% url 'pracownik_zamowienie_szczegoly' zamowienie.id_zamowienie %}" class="button style2">Szczegóły</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Brak oczekujących zamówień.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Zamówienia w trakcie ({{ w_trakcie.count }})</h2>
+    
+    {% if w_trakcie %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nr</th>
+                    <th>Klient</th>
+                    <th>Pojazd</th>
+                    <th>Status</th>
+                    <th>Data wypożyczenia</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for zamowienie in w_trakcie %}
+                <tr>
+                    <td>#{{ zamowienie.id_zamowienie }}</td>
+                    <td>{{ zamowienie.klient.imie }} {{ zamowienie.klient.nazwisko }}</td>
+                    <td>{{ zamowienie.pojazd }}</td>
+                    <td>{{ zamowienie.get_status_display }}</td>
+                    <td>{{ zamowienie.data_wypozyczenia|date:"Y-m-d H:i" }}</td>
+                    <td>
+                        <a href="{% url 'pracownik_zamowienie_szczegoly' zamowienie.id_zamowienie %}" class="button style2">Szczegóły</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Brak zamówień w trakcie realizacji.</p>
+    {% endif %}
+</div>
+{% endblock %}

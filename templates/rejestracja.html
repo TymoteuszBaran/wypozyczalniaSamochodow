@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Rejestracja - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 50px auto;">
+    <h2>Rejestracja nowego konta</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+            <div class="message error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+        
+        <div>
+            <label>Login:</label>
+            {{ form.login }}
+            {% if form.login.errors %}
+                <div class="message error">{{ form.login.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Email:</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div class="message error">{{ form.email.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Imię:</label>
+            {{ form.imie }}
+            {% if form.imie.errors %}
+                <div class="message error">{{ form.imie.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Nazwisko:</label>
+            {{ form.nazwisko }}
+            {% if form.nazwisko.errors %}
+                <div class="message error">{{ form.nazwisko.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Telefon (opcjonalnie):</label>
+            {{ form.telefon }}
+            {% if form.telefon.errors %}
+                <div class="message error">{{ form.telefon.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>PESEL (opcjonalnie):</label>
+            {{ form.pesel }}
+            {% if form.pesel.errors %}
+                <div class="message error">{{ form.pesel.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Hasło:</label>
+            {{ form.password1 }}
+            {% if form.password1.errors %}
+                <div class="message error">{{ form.password1.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Powtórz hasło:</label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+                <div class="message error">{{ form.password2.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="button style1">Zarejestruj się</button>
+        <a href="{% url 'logowanie' %}" class="button style2">Masz już konto? Zaloguj się</a>
+    </form>
+</div>
+{% endblock %}

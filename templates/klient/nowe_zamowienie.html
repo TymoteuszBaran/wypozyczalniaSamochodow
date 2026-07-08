@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Nowe zamówienie - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>Nowe zgłoszenie wypożyczenia</h2>
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        <h3>{{ pojazd.marka }} {{ pojazd.model }}</h3>
+        <p><strong>Rocznik:</strong> {{ pojazd.rocznik }}</p>
+        <p><strong>Nr rejestracyjny:</strong> {{ pojazd.nr_rejestracyjny }}</p>
+        <p><strong>Cena za dzień:</strong> {{ pojazd.cena_za_dzien }} PLN</p>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div style="display: none;">
+            {{ form.pojazd }}
+        </div>
+        
+        <div>
+            <label>Planowana data zwrotu:</label>
+            {{ form.planowana_data_zwrotu }}
+            {% if form.planowana_data_zwrotu.errors %}
+                <div class="message error">{{ form.planowana_data_zwrotu.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="button style1">Wyślij zgłoszenie</button>
+        <a href="{% url 'klient_pojazdy' %}" class="button style2">Anuluj</a>
+    </form>
+</div>
+{% endblock %}

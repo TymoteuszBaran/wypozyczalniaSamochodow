@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Zarządzanie użytkownikami - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Zarządzanie użytkownikami</h1>
+</div>
+
+<div class="card">
+    {% if uzytkownicy %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Login</th>
+                    <th>Imię i nazwisko</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Aktywny</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for uzytkownik in uzytkownicy %}
+                <tr>
+                    <td>{{ uzytkownik.login }}</td>
+                    <td>{{ uzytkownik.imie }} {{ uzytkownik.nazwisko }}</td>
+                    <td>{{ uzytkownik.email }}</td>
+                    <td>
+                        {% for rola in uzytkownik.get_aktywne_role %}
+                            <span style="background: #3498db; color: white; padding: 3px 8px; border-radius: 3px; font-size: 0.85em;">
+                                {{ rola.get_nazwa_roli_display }}
+                            </span>
+                        {% endfor %}
+                    </td>
+                    <td>
+                        {% if uzytkownik.is_active %}
+                            <span style="color: green;">✓</span>
+                        {% else %}
+                            <span style="color: red;">✗</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'admin_nadaj_role' uzytkownik.id_user %}" class="button style2">Nadaj rolę</a>
+                        {% if uzytkownik != user %}
+                            <a href="{% url 'admin_usun_uzytkownika' uzytkownik.id_user %}" class="button style3">Usuń</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Brak użytkowników.</p>
+    {% endif %}
+</div>
+{% endblock %}

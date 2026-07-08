@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Usuń pojazd - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>Czy na pewno chcesz usunąć ten pojazd?</h2>
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+        <h3>{{ pojazd.marka }} {{ pojazd.model }}</h3>
+        <p><strong>Rocznik:</strong> {{ pojazd.rocznik }}</p>
+        <p><strong>Nr rejestracyjny:</strong> {{ pojazd.nr_rejestracyjny }}</p>
+        <p><strong>Status:</strong> {{ pojazd.get_status_display }}</p>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="button style3">Tak, usuń</button>
+        <a href="{% url 'pracownik_pojazdy' %}" class="button style2">Anuluj</a>
+    </form>
+</div>
+{% endblock %}

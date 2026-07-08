@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Usuń użytkownika - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>Czy na pewno chcesz usunąć tego użytkownika?</h2>
+    
+    <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;">
+        <h3>{{ uzytkownik.login }}</h3>
+        <p><strong>Imię i nazwisko:</strong> {{ uzytkownik.imie }} {{ uzytkownik.nazwisko }}</p>
+        <p><strong>Email:</strong> {{ uzytkownik.email }}</p>
+        <p><strong>Role:</strong>
+            {% for rola in uzytkownik.get_aktywne_role %}
+                {{ rola.get_nazwa_roli_display }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                Brak
+            {% endfor %}
+        </p>
+    </div>
+    
+    <div class="message warning">
+        <strong>Uwaga!</strong> Ta operacja jest nieodwracalna. Wszystkie dane użytkownika zostaną usunięte.
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="button style3">Tak, usuń użytkownika</button>
+        <a href="{% url 'admin_uzytkownicy' %}" class="button style2">Anuluj</a>
+    </form>
+</div>
+{% endblock %}

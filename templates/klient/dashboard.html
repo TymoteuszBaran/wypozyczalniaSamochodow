@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel Klienta - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Panel Klienta</h1>
+    <p>Witaj, {{ user.imie }} {{ user.nazwisko }}!</p>
+    <a href="{% url 'klient_pojazdy' %}" class="button style1">Przeglądaj dostępne pojazdy</a>
+</div>
+
+<div class="card">
+    <h2>Moje zamówienia</h2>
+    
+    {% if zamowienia %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nr zamówienia</th>
+                    <th>Pojazd</th>
+                    <th>Status</th>
+                    <th>Data wypożyczenia</th>
+                    <th>Planowany zwrot</th>
+                    <th>Koszt</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for zamowienie in zamowienia %}
+                <tr>
+                    <td>#{{ zamowienie.id_zamowienie }}</td>
+                    <td>{{ zamowienie.pojazd }}</td>
+                    <td>
+                        {% if zamowienie.status == 'oczekujace' %}
+                            <span style="color: orange;">{{ zamowienie.get_status_display }}</span>
+                        {% elif zamowienie.status == 'zatwierdzone' or zamowienie.status == 'w_trakcie' %}
+                            <span style="color: blue;">{{ zamowienie.get_status_display }}</span>
+                        {% elif zamowienie.status == 'zakonczone' %}
+                            <span style="color: green;">{{ zamowienie.get_status_display }}</span>
+                        {% else %}
+                            <span style="color: red;">{{ zamowienie.get_status_display }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ zamowienie.data_wypozyczenia|date:"Y-m-d H:i"|default:"—" }}</td>
+                    <td>{{ zamowienie.planowana_data_zwrotu|date:"Y-m-d H:i" }}</td>
+                    <td>{{ zamowienie.calkowity_koszt|default:"—" }} PLN</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nie masz jeszcze żadnych zamówień.</p>
+        <a href="{% url 'klient_pojazdy' %}" class="button style2">Przeglądaj pojazdy</a>
+    {% endif %}
+</div>
+{% endblock %}

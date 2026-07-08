@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Zarządzanie pojazdami - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Zarządzanie pojazdami</h1>
+    <a href="{% url 'pracownik_dodaj_pojazd' %}" class="button style1">+ Dodaj nowy pojazd</a>
+</div>
+
+<div class="card">
+    {% if pojazdy %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Marka</th>
+                    <th>Model</th>
+                    <th>Rocznik</th>
+                    <th>Nr rejestracyjny</th>
+                    <th>Status</th>
+                    <th>Cena/dzień</th>
+                    <th>Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pojazd in pojazdy %}
+                <tr>
+                    <td>{{ pojazd.marka }}</td>
+                    <td>{{ pojazd.model }}</td>
+                    <td>{{ pojazd.rocznik }}</td>
+                    <td>{{ pojazd.nr_rejestracyjny }}</td>
+                    <td>
+                        {% if pojazd.status == 'dostepny' %}
+                            <span style="color: green;">{{ pojazd.get_status_display }}</span>
+                        {% elif pojazd.status == 'wypozyczony' %}
+                            <span style="color: blue;">{{ pojazd.get_status_display }}</span>
+                        {% elif pojazd.status == 'w_serwisie' %}
+                            <span style="color: orange;">{{ pojazd.get_status_display }}</span>
+                        {% else %}
+                            <span style="color: red;">{{ pojazd.get_status_display }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ pojazd.cena_za_dzien }} PLN</td>
+                    <td>
+                        <a href="{% url 'pracownik_edytuj_pojazd' pojazd.id_pojazd %}" class="button style2">Edytuj</a>
+                        <a href="{% url 'pracownik_usun_pojazd' pojazd.id_pojazd %}" class="button style3">Usuń</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Brak pojazdów w bazie.</p>
+    {% endif %}
+</div>
+{% endblock %}

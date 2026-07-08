@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ akcja }} pojazd - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2>{{ akcja }} pojazd</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <label>Marka:</label>
+            {{ form.marka }}
+            {% if form.marka.errors %}
+                <div class="message error">{{ form.marka.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Model:</label>
+            {{ form.model }}
+            {% if form.model.errors %}
+                <div class="message error">{{ form.model.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Rocznik:</label>
+            {{ form.rocznik }}
+            {% if form.rocznik.errors %}
+                <div class="message error">{{ form.rocznik.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Nr rejestracyjny:</label>
+            {{ form.nr_rejestracyjny }}
+            {% if form.nr_rejestracyjny.errors %}
+                <div class="message error">{{ form.nr_rejestracyjny.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Status:</label>
+            {{ form.status }}
+            {% if form.status.errors %}
+                <div class="message error">{{ form.status.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <div>
+            <label>Cena za dzień (PLN):</label>
+            {{ form.cena_za_dzien }}
+            {% if form.cena_za_dzien.errors %}
+                <div class="message error">{{ form.cena_za_dzien.errors }}</div>
+            {% endif %}
+        </div>
+        
+        <button type="submit" class="button style1">Zapisz</button>
+        <a href="{% url 'pracownik_pojazdy' %}" class="button style2">Anuluj</a>
+    </form>
+</div>
+{% endblock %}

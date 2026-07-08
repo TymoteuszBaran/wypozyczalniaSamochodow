@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Strona główna - Wypożyczalnia Samochodów{% endblock %}
+
+{% block page_title %}Witaj w Wypożyczalni{% endblock %}
+
+{% block content %}
+
+<!-- Intro -->
+<section id="intro" class="wrapper style1">
+    <div class="title">Witamy</div>
+    <div class="container">
+        <p class="style1">Twoja niezawodna wypożyczalnia samochodów</p>
+        <p class="style2">
+            Oferujemy najlepsze samochody w najlepszych cenach.<br />
+            Szeroki wybór pojazdów, profesjonalna obsługa, konkurencyjne ceny!
+        </p>
+        <ul class="actions">
+            {% if not user.is_authenticated %}
+                <li><a href="{% url 'rejestracja' %}" class="button style3 large">Zarejestruj się</a></li>
+                <li><a href="{% url 'logowanie' %}" class="button style2 large">Zaloguj się</a></li>
+            {% else %}
+                <li><a href="{% url 'dashboard' %}" class="button style3 large">Przejdź do Panelu</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</section>
+
+<!-- Dostępne pojazdy -->
+<section class="wrapper style3">
+    <div class="title">Dostępne pojazdy</div>
+    <div class="container">
+
+        {% if pojazdy %}
+            <div class="row aln-center">
+                {% for pojazd in pojazdy %}
+                    <div class="col-4 col-12-medium">
+                        <section class="highlight">
+                            <a href="#" class="image featured"><img src="{% static 'images/pic0' %}{{ forloop.counter|stringformat:'d' }}.jpg" alt="{{ pojazd.marka }} {{ pojazd.model }}" /></a>
+                            <h3><a href="#">{{ pojazd.marka }} {{ pojazd.model }}</a></h3>
+                            <p><strong>Rocznik:</strong> {{ pojazd.rocznik }}</p>
+                            <p><strong>Nr rej.:</strong> {{ pojazd.nr_rejestracyjny }}</p>
+                            <p class="style2" style="color: #d52349; font-size: 1.5em; font-weight: 700;">
+                                {{ pojazd.cena_za_dzien }} PLN<span style="font-size: 0.6em; color: #666;">/dzień</span>
+                            </p>
+                            <ul class="actions">
+                                {% if user.is_authenticated %}
+                                    <li><a href="{% url 'klient_nowe_zamowienie' pojazd.id_pojazd %}" class="button style1">Wypożycz teraz</a></li>
+                                {% else %}
+                                    <li><a href="{% url 'logowanie' %}" class="button style1">Zaloguj się</a></li>
+                                {% endif %}
+                            </ul>
+                        </section>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card">
+                <p class="style2">Brak dostępnych pojazdów w tym momencie. Sprawdź ponownie wkrótce!</p>
+            </div>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="{% url 'klient_pojazdy' %}" class="button style2 large">Zobacz wszystkie pojazdy</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Dlaczego my -->
+<section class="wrapper style2">
+    <div class="title">Dlaczego my?</div>
+    <div class="container">
+        <div class="row aln-center">
+            <div class="col-4 col-12-medium">
+                <div id="sidebar">
+                    <section class="box">
+                        <header>
+                            <h2>Szeroki wybór</h2>
+                        </header>
+                        <p>Posiadamy bogatą flotę pojazdów różnych marek i klas - od małych miejskich aut po luksusowe sedany.</p>
+                    </section>
+                </div>
+            </div>
+            <div class="col-4 col-12-medium">
+                <div id="sidebar">
+                    <section class="box">
+                        <header>
+                            <h2>Konkurencyjne ceny</h2>
+                        </header>
+                        <p>Oferujemy najlepsze ceny na rynku oraz atrakcyjne promocje dla stałych klientów.</p>
+                    </section>
+                </div>
+            </div>
+            <div class="col-4 col-12-medium">
+                <div id="sidebar">
+                    <section class="box">
+                        <header>
+                            <h2>Profesjonalna obsługa</h2>
+                        </header>
+                        <p>Nasz doświadczony zespół zawsze służy pomocą i doradztwem.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

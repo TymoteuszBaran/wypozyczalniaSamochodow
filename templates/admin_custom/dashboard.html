@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Panel Administratora - Wypożyczalnia Samochodów{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Panel Administratora</h1>
+    <p>Witaj, {{ user.imie }} {{ user.nazwisko }}!</p>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>{{ stats.uzytkownicy }}</h3>
+        <p>Użytkowników</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <h3>{{ stats.pojazdy }}</h3>
+        <p>Pojazdów</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <h3>{{ stats.zamowienia }}</h3>
+        <p>Zamówień</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <h3>{{ stats.oczekujace }}</h3>
+        <p>Oczekujących</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Ostatnie zamówienia</h2>
+    
+    {% if ostatnie_zamowienia %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nr</th>
+                    <th>Klient</th>
+                    <th>Pojazd</th>
+                    <th>Status</th>
+                    <th>Data utworzenia</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for zamowienie in ostatnie_zamowienia %}
+                <tr>
+                    <td>#{{ zamowienie.id_zamowienie }}</td>
+                    <td>{{ zamowienie.klient.login }}</td>
+                    <td>{{ zamowienie.pojazd }}</td>
+                    <td>{{ zamowienie.get_status_display }}</td>
+                    <td>{{ zamowienie.planowana_data_zwrotu|date:"Y-m-d" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Brak zamówień.</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Szybkie akcje</h2>
+    <a href="{% url 'admin_uzytkownicy' %}" class="button style1">Zarządzaj użytkownikami</a>
+    <a href="/admin/" class="button style2">Panel administracyjny Django</a>
+</div>
+{% endblock %}
